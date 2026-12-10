@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alos</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #splash-gate {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 9999;
+      transition: opacity 0.35s ease;
+    }
+
+    #splash-gate.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #enter-btn {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #0d9488;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    #love-message {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+      transform: scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 9998;
+      text-align: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    #love-message.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .main-text {
+      font-size: clamp(24px, 5.5vw, 46px);
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .sub-text {
+      font-size: clamp(28px, 6.5vw, 56px);
+      font-weight: bold;
+      color: #ff6b8b;
+    }
+
+    .hearts-row {
+      font-size: clamp(24px, 5vw, 40px);
+      letter-spacing: 6px;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 24px;
+      pointer-events: none;
+      z-index: 9997;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.25);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="splash-gate">
+    <h2>Alos</h2>
+    <button id="enter-btn" type="button">تشغيل الصوت والدخول</button>
+  </div>
+
+  <div id="love-message">
+    <div class="hearts-row">❤️ ❤️ ❤️ ❤️ ❤️</div>
+    <div class="main-text">حقك عليا ي عيوني ربنا يخليكي ليا ي روحيي</div>
+    <div class="sub-text">بحببببببك ي الؤتيي</div>
+    <div class="hearts-row">💖 💕 💘 💓 💗 ❤️</div>
+  </div>
+
+  <!-- لو رفعت ملف صوت جوه مستودع Alos، غيّر اسم الملف تحت حسب اسمه بالظبط -->
+  <audio id="intro-audio" src="audio.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById('enter-btn');
+    const gate = document.getElementById('splash-gate');
+    const loveMsg = document.getElementById('love-message');
+    const audio = document.getElementById('intro-audio');
+
+    const hearts = ['❤️', '💖', '💕', '💘', '💓', '💗', '💞'];
+
+    function spawnHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (20 + Math.random() * 22) + 'px';
+        heart.style.animationDuration = (3.5 + Math.random() * 2.5) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 320);
+    }
+
+    btn.addEventListener('click', () => {
+      audio.play().catch(() => {});
+
+      gate.classList.add('hidden');
+      setTimeout(() => {
+        gate.style.display = 'none';
+        loveMsg.classList.add('show');
+        spawnHearts();
+      }, 350);
+    });
+  </script>
+</body>
+</html>
